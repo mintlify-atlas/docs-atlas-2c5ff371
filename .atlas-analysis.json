@@ -1,0 +1,96 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "Simple Settings System",
+  "projectDescription": "A simple, extensible Unity settings system with automatic registration, UI binding, and metadata support.",
+  "theme": "mint",
+  "primaryColor": "#94cb04",
+  "lightColor": "#545454",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "quickstart", "installation"]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/settings-overview",
+              "concepts/setting-types",
+              "concepts/metadata",
+              "concepts/categories"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/creating-settings",
+              "guides/ui-binding",
+              "guides/binder-registry",
+              "guides/settings-service",
+              "guides/demo-examples"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/api-overview",
+              "reference/isetting",
+              "reference/base-setting",
+              "reference/base-range-setting",
+              "reference/setting-types",
+              "reference/metadata-attribute",
+              "reference/settings-service",
+              "reference/binder-registry",
+              "reference/ui-preference",
+              "reference/setting-category"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Automatic setting registration via reflection — all classes implementing ISetting are discovered at runtime",
+    "Strongly typed generic settings with ISetting<T> and IRangeSetting<T> interfaces",
+    "Rich metadata system via [Metadata] attribute — display name, description, category, UI preference, order, visibility, savability",
+    "Built-in setting type abstractions: BoolSetting, IntSetting, FloatSetting, StringSetting, EnumSetting, CommandSetting",
+    "Automatic UI binding via BinderRegistry — maps setting types to UI elements (Slider, Dropdown, Toggle, Checkbox, InputField, Button)",
+    "Category-based organization with SettingCategory enum (General, Control, Graphics, Audio, Language, Gameplay, Term)",
+    "UIPreference enum for declarative UI element selection (Auto, SliderStepper, Dropdown, ToggleGroup, CheckboxGroup, InputField, Button)",
+    "Zenject DI integration for dependency injection into settings",
+    "Thread-safe value storage with lock-based synchronization and rollback on failure",
+    "UnityEvent<T>-based change notification system"
+  ],
+  "publicApiSurface": [
+    "ISetting — base interface with Key and ValueType",
+    "ISetting<T> — generic interface adding Value, DefaultValue, Changed",
+    "IRangeSetting<T> — range-constrained setting interface with MinValue and MaxValue",
+    "BaseSetting<T> — abstract base class for all settings",
+    "BaseRangeSetting<T> — abstract base with clamped value assignment",
+    "BoolSetting — concrete bool setting base class",
+    "IntSetting — concrete int range setting base class",
+    "FloatSetting — concrete float range setting base class",
+    "StringSetting — concrete string setting base class",
+    "EnumSetting<TEnum> — generic enum setting base class",
+    "VoidSetting — setting with no value (action trigger)",
+    "CommandSetting — executable action setting with DisplayText and CanExecute",
+    "SettingsService.Get<T>() — retrieve setting by type",
+    "SettingsService.Get(string key) — retrieve setting by key",
+    "SettingsService.GetAll() — retrieve all registered settings",
+    "SettingsService.GetByCategory(SettingCategory) — filter settings by category",
+    "SettingsService.ResetAll() — reset all settings to defaults",
+    "MetadataAttribute — class attribute for setting metadata declaration",
+    "Metadata — data class with DisplayName, DisplayDescription, Category, SubCategory, UIPreference, Order, IsVisible, IsSavable",
+    "SettingMeta.GetMetadata(ISetting) — static metadata lookup with caching",
+    "BinderRegistry.Register(ISettingBinder) — register a UI binder",
+    "BinderRegistry.FindBinder(ISetting, ISettingUIElement) — find matching binder",
+    "BinderRegistry.GetAll() — list all registered binders",
+    "BaseSettingBinder<TUIElement, TValue> — abstract base for custom UI binders",
+    "SettingCategory enum — General, Control, Graphics, Audio, Language, Gameplay, Term",
+    "UIPreference enum — Auto, SliderStepper, Dropdown, ToggleGroup, CheckboxGroup, InputField, Button"
+  ]
+}
